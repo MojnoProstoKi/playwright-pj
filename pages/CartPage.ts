@@ -7,22 +7,21 @@ export class CartPage {
   readonly checkoutButton: Locator;
 
   constructor(page: Page) {
-    
+
     this.page = page;
-    this.productNames = page.locator(".inventory_item_name");
-    this.cartBadge = page.locator(".shopping_cart_badge");
-    this.checkoutButton = page.getByRole("button", { name: "Checkout" });
+    this.productNames = page.locator('[data-test="inventory-item-name"]');
+    this.cartBadge = page.locator('[data-test="shopping-cart-badge"]');
+    this.checkoutButton = page.locator('[data-test="checkout"]');
   }
 
   async open() {
-    
+
     await this.page.goto("/cart.html");
   }
 
   async removeProduct(productName: string) {
-    
-    const cartItem = this.page.locator(".cart_item").filter({
-      has: this.page.locator(".inventory_item_name", { hasText: productName }),
+    const cartItem = this.page.locator('[data-test="inventory-item"]').filter({
+      has: this.page.locator('[data-test="inventory-item-name"]', { hasText: productName }),
     });
 
     await cartItem.getByRole("button", { name: /remove/i }).click();

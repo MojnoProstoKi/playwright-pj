@@ -12,13 +12,13 @@ export class CheckoutPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.firstNameInput = page.locator('#first-name');
-    this.lastNameInput = page.locator('#last-name');
-    this.postalCodeInput = page.locator('#postal-code');
+    this.firstNameInput = page.locator('[data-test="firstName"]');
+    this.lastNameInput = page.locator('[data-test="lastName"]');
+    this.postalCodeInput = page.locator('[data-test="postalCode"]');
     this.continueButton = page.getByRole('button', { name: 'Continue' });
     this.finishButton = page.getByRole('button', { name: 'Finish' });
-    this.productName = page.locator('.inventory_item_name');
-    this.successMessage = page.locator('.complete-header');
+    this.productName = page.locator('[data-test="inventory-item-name"]');
+    this.successMessage = page.locator('[data-test="complete-header"]');
   }
 
   async open() {

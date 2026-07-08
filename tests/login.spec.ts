@@ -18,16 +18,20 @@ test.describe("Login", () => {
 
   
   test("empty password sees error message", async () => {
-    await loginPage.login("validUser.user", "");
+    await loginPage.login(validUser.user, "");
     await loginPage.verifyErrorMessage("missing_password");
   });
   
   test("empty user sees error message", async () => {
-    await loginPage.login("", "validUser.password");
+    await loginPage.login("", validUser.password);
     await loginPage.verifyErrorMessage("missing_username");
   });
   
-  
+  test("invalid user sees error message", async () => {
+    await loginPage.login("invalid_user", 'invalid_password');
+    await loginPage.verifyErrorMessage("invalid_credentials");
+  });
+
   test("locked user sees error message", async () => {
     await loginPage.login(lockedUser.user, lockedUser.password);
     await loginPage.verifyErrorMessage("locked_out");

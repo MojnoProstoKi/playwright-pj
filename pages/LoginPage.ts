@@ -6,8 +6,8 @@ export class LoginPage {
   readonly passwordInput: Locator;
   readonly loginButton: Locator;
   readonly errorMessage: Locator;
-  readonly errorMessages = {
-    invalid_сredentials: 'Epic sadface: Username and password do not match any user in this service',
+  readonly errors = {
+    invalid_credentials: 'Epic sadface: Username and password do not match any user in this service',
     missing_username: 'Epic sadface: Username is required',
     missing_password: 'Epic sadface: Password is required',
     locked_out: 'Epic sadface: Sorry, this user has been locked out.',
@@ -15,10 +15,11 @@ export class LoginPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.usernameInput = page.getByPlaceholder("Username");
-    this.passwordInput = page.getByPlaceholder("Password");
-    this.loginButton = page.getByRole("button", { name: "Login" });
+    this.usernameInput = page.locator('[data-test="username"]');
+    this.passwordInput = page.locator('[data-test="password"]');
+    this.loginButton = page.locator('[data-test="login-button"]');
     this.errorMessage = page.locator('[data-test="error"]');
+
   }
 
   async open() {
@@ -32,8 +33,8 @@ export class LoginPage {
     await this.loginButton.click();
   }
 
-  async verifyErrorMessage(expectedText: keyof typeof this.errorMessages) {
+  async verifyErrorMessage(expectedText: keyof typeof this.errors) {
     await expect(this.errorMessage).toBeVisible();
-    await expect(this.errorMessage).toHaveText(this.errorMessages[expectedText]);
+    await expect(this.errorMessage).toHaveText(this.errors[expectedText]);
   }
 }
