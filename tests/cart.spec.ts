@@ -19,7 +19,7 @@ test.describe("Cart behavior", () => {
     await inventoryPage.open();
   });
 
-  
+
   test("cart badge shows correct count after adding a product", async () => {
     const productName = "Sauce Labs Backpack";
 
@@ -27,7 +27,7 @@ test.describe("Cart behavior", () => {
     await expect(inventoryPage.cartBadge).toHaveText("1");
   });
 
-  
+
   test("cart page shows the name of the selected product", async () => {
     const productName = "Sauce Labs Backpack";
 
@@ -36,7 +36,7 @@ test.describe("Cart behavior", () => {
     await expect(cartPage.productNames.first()).toHaveText(productName);
   });
 
-  
+
   test("removing a product updates the cart", async () => {
     const productName = "Sauce Labs Backpack";
 
@@ -46,11 +46,25 @@ test.describe("Cart behavior", () => {
     await expect(cartPage.cartBadge).toHaveCount(0);
   });
 
-  
+  test("user can remove a product directly from inventory", async () => {
+    const productName = "Sauce Labs Backpack";
+
+    await inventoryPage.addProduct(productName);
+    await expect(inventoryPage.cartBadge).toHaveText("1");
+
+    await inventoryPage.removeInventoryProduct(productName);
+    await expect(inventoryPage.cartBadge).toHaveCount(0);
+
+    await inventoryPage.openCart();
+    await expect(cartPage.productNames).toHaveCount(0);
+  });
+
   test("adding multiple products shows correct badge count", async () => {
     await inventoryPage.addProduct("Sauce Labs Backpack");
     await inventoryPage.addProduct("Sauce Labs Bolt T-Shirt");
 
     await expect(inventoryPage.cartBadge).toHaveText("2");
   });
+
+
 });
